@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALTER — Un seul bureau pour toute l'entreprise</title>
+    <meta
+      name="description"
+      content="CRM, Finance, Stock, RH et Assistant IA réunis dans un espace modulaire multi-tenant."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a10" />
+
+    <!-- Hydratation synchrone du thème sans flash -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('alter-site-theme') || 'light';
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = pref === 'dark' || (pref === 'system' && sysDark);
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(isDark ? 'dark' : 'light');
+          root.style.backgroundColor = isDark ? '#090a10' : '#f6f7f9';
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon.png?v=4" />
+    <link rel="shortcut icon" href="/favicon.ico?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4" />
+    <link rel="manifest" href="/site.webmanifest?v=4" />
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="ALTER — Un seul bureau pour toute l'entreprise" />
+    <meta
+      property="og:description"
+      content="17 applications métiers modulaires, isolation multi-tenant et assistant IA intégré."
+    />
+    <meta property="og:image" content="/android-chrome-512x512.png" />
+    <meta property="og:type" content="website" />
+
+    <!-- Préchargement prioritaire du logo -->
+    <link rel="preload" as="image" href="/alter-a-logo.png" fetchpriority="high" />
+
+    <!-- Manrope + Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
