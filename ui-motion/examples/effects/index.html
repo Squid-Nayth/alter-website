@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit/kit.css" />
+    <script src="assets/kit/motion.js"></script>
+    <script src="assets/kit/effects.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #101014; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--k-font); }
+      /* A plate: full frame, opaque, siblings in film order. The effects own its opacity, filter and clip-path. */
+      .plate { position: absolute; inset: 0; overflow: hidden; }
+      .big { position: absolute; left: 0; width: 1920px; top: 400px; text-align: center; font-size: 250px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; white-space: nowrap; }
+      #p1 { background: #f4f1ea; color: #101014; } #p2 { background: #2b4bff; color: #fff; } #p3 { background: #ff5a36; color: #101014; }
+      #p4 { background: #f4f1ea; color: #101014; } #p5 { background: #101014; color: #f4f1ea; }
+      .disc { position: absolute; width: 300px; height: 300px; border-radius: 50%; }
+      .ink { position: absolute; left: 0; width: 1920px; text-align: center; top: 400px; font-size: 250px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+      .ink span { display: inline-block; white-space: nowrap; }
+      #tag { position: absolute; left: 0; width: 1920px; top: 700px; text-align: center; font-size: 64px; font-weight: 600; line-height: 1.2; }
+      #shots { position: absolute; inset: 0; }
+      .shot { position: absolute; left: 50%; top: 50%; width: 420px; height: 280px; margin: -140px 0 0 -210px; border-radius: 18px; }
+      #btn { position: absolute; left: 735px; top: 800px; width: 450px; height: 130px; border-radius: 65px; background: #ffd23f; color: #101014; font-size: 54px; font-weight: 700; line-height: 130px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1920" data-height="1080">
+      <div class="plate" id="p1"><div class="disc" id="d1" style="left:220px;top:90px;background:#ff5a36"></div><div class="big">Pixels</div></div>
+      <div class="plate" id="p2"><div class="disc" id="d2" style="left:1400px;top:90px;background:#ffd23f"></div><div class="big">Front</div></div>
+      <div class="plate" id="p3"><div class="disc" id="d3" style="left:220px;top:700px;background:#f4f1ea"></div><div class="big">Couture</div></div>
+      <div class="plate" id="p4"><div class="disc" id="d4" style="left:1400px;top:700px;background:#2b4bff"></div><div class="big">Bandes</div></div>
+      <div class="plate" id="p5">
+        <div id="shots"></div>
+        <div class="ink"><span id="w1">Encre</span></div>
+        <div class="ink"><span id="w2" style="color:#ffd23f">Contact</span></div>
+        <div id="tag">le mot ne bouge pas</div>
+        <div id="btn">Publier</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      ["#2b4bff", "#ff5a36", "#f4f1ea", "#ffd23f", "#2b4bff", "#ff5a36", "#f4f1ea", "#ffd23f"].forEach((c) => {
+        const d = document.createElement("div"); d.className = "shot"; d.style.background = c; document.querySelector("#shots").append(d);
+      });
+      // under each read, something keeps moving
+      tl.fromTo("#d1", { x: 0 }, { x: 260, duration: 1.4, ease: "none" }, 0);
+      tl.fromTo("#d2", { x: 0 }, { x: -260, duration: 1.6, ease: "none" }, 1);
+      tl.fromTo("#d3", { x: 0 }, { x: 260, duration: 1.6, ease: "none" }, 2.4);
+      tl.fromTo("#d4", { x: 0 }, { x: -260, duration: 1.6, ease: "none" }, 3.8);
+      kCoarse(tl, "#p1", "#p2", 1.0, 0.36);                                       // resolution cut
+      kFront(tl, "#p2", "#p3", 2.4, 0.6, { from: [1550, 240], rim: "#ffd23f" });  // from the disc
+      kSeam(tl, "#p3", "#p4", 3.9, 0.36, { axis: "y", pivot: 0.5 });
+      kBands(tl, "#p4", "#p5", 5.1, 0.5, { n: 5, dir: "alternate" });
+      kInk(tl, "#w1", "#w2", 6.3, 0.5);
+      kRack(tl, "#tag", 6.9, 0.2);
+      kPass(tl, ".shot", 6.9, { clear: [560, 260], every: 0.12 });
+      kRack(tl, "#btn", 8.1, 0.2);
+      tl.to("#btn", { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 8.7);
+      kSpill(tl, "#btn", 8.74);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
