@@ -1,6 +1,6 @@
 # ALTER — Site Vitrine (Standalone)
 
-Site vitrine éditorial de **ALTER** (`alter-website/`), conçu comme un projet autonome prêt à être déplacé vers un dépôt Git dédié.
+Site vitrine éditorial de **ALTER** (`alter-website/`).
 
 ## Stack & Commandes
 
