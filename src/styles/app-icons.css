@@ -1,0 +1,202 @@
+/* ── Tuiles d'Applications Wii U & Palettes Multicolores ── */
+
+.alter-wii-icon {
+  --app-gradient: linear-gradient(135deg, #FF6B00 0%, #EC4899 50%, #6366F1 100%);
+  --app-splash-a: rgba(255, 107, 0, 0.14);
+  --app-splash-b: rgba(99, 102, 241, 0.14);
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  contain: layout style paint;
+  background: var(--alter-tile-bezel-bg);
+  border: var(--alter-tile-bezel-border);
+  box-shadow: var(--alter-tile-shadow);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.alter-wii-icon[data-selected='true'] {
+  background: linear-gradient(155deg, #FFB37A 0%, #FF6B00 50%, #EA580C 100%);
+  border: 1px solid rgba(255, 107, 0, 0.85);
+}
+
+.alter-wii-tile-hover:hover .alter-wii-icon,
+.alter-wii-icon[data-hovered='true'] {
+  transform: scale(1.07);
+  box-shadow: var(--alter-tile-shadow-hover);
+}
+
+.alter-wii-icon-face {
+  width: 100%;
+  height: 100%;
+  background-color: #fcfcfd;
+  background-image:
+    radial-gradient(circle at 22% 24%, var(--app-splash-a) 0%, transparent 55%),
+    radial-gradient(circle at 80% 78%, var(--app-splash-b) 0%, transparent 55%),
+    radial-gradient(rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.alter-wii-icon-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.alter-wii-icon-glyph {
+  position: relative;
+  z-index: 1;
+  background: var(--app-gradient);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.alter-wii-icon[data-variant='solid'] {
+  background: var(--app-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.alter-wii-icon[data-variant='solid'] .alter-wii-icon-face {
+  background-color: transparent;
+  background-image: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.4), inset 0 -1.5px 3px rgba(0, 0, 0, 0.12);
+}
+
+.alter-wii-icon[data-variant='solid'] .alter-wii-icon-sheen {
+  height: 46%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.alter-wii-icon[data-variant='solid'] .alter-wii-icon-glyph {
+  background: #ffffff;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.18));
+}
+
+.alter-wii-icon[data-app-theme='crm'] {
+  --app-gradient: linear-gradient(135deg, #0D9488 0%, #06B6D4 48%, #6366F1 100%);
+  --app-splash-a: rgba(13, 148, 136, 0.14);
+  --app-splash-b: rgba(99, 102, 241, 0.14);
+}
+.alter-wii-icon[data-app-theme='helpdesk'] {
+  --app-gradient: linear-gradient(135deg, #EC4899 0%, #F43F5E 50%, #F59E0B 100%);
+  --app-splash-a: rgba(236, 72, 153, 0.14);
+  --app-splash-b: rgba(245, 158, 11, 0.14);
+}
+.alter-wii-icon[data-app-theme='contacts'] {
+  --app-gradient: linear-gradient(135deg, #0F766E 0%, #3B82F6 52%, #8B5CF6 100%);
+  --app-splash-a: rgba(59, 130, 246, 0.14);
+  --app-splash-b: rgba(139, 92, 246, 0.14);
+}
+.alter-wii-icon[data-app-theme='calendrier'] {
+  --app-gradient: linear-gradient(135deg, #EF4444 0%, #F59E0B 50%, #7C3AED 100%);
+  --app-splash-a: rgba(239, 68, 68, 0.13);
+  --app-splash-b: rgba(124, 58, 237, 0.14);
+}
+.alter-wii-icon[data-app-theme='parametres'] {
+  --app-gradient: linear-gradient(135deg, #F59E0B 0%, #FF6B00 48%, #7C3AED 100%);
+  --app-splash-a: rgba(255, 107, 0, 0.14);
+  --app-splash-b: rgba(124, 58, 237, 0.14);
+}
+.alter-wii-icon[data-app-theme='apps'] {
+  --app-gradient: conic-gradient(from 0deg at 50% 50%, #0EA5E9 0deg 90deg, #10B981 90deg 180deg, #8B5CF6 180deg 270deg, #EF4444 270deg 360deg);
+  --app-splash-a: rgba(14, 165, 233, 0.13);
+  --app-splash-b: rgba(16, 185, 129, 0.13);
+}
+.alter-wii-icon[data-app-theme='automatisation'] {
+  --app-gradient: linear-gradient(135deg, #06B6D4 0%, #6366F1 50%, #EC4899 100%);
+  --app-splash-a: rgba(6, 182, 212, 0.14);
+  --app-splash-b: rgba(236, 72, 153, 0.14);
+}
+.alter-wii-icon[data-app-theme='ia'] {
+  --app-gradient: linear-gradient(135deg, #FFB020 0%, #FF6B00 50%, #8B5CF6 100%);
+  --app-splash-a: rgba(255, 107, 0, 0.16);
+  --app-splash-b: rgba(139, 92, 246, 0.14);
+}
+.alter-wii-icon[data-app-theme='prm'] {
+  --app-gradient: linear-gradient(135deg, #2563EB 0%, #06B6D4 50%, #10B981 100%);
+  --app-splash-a: rgba(37, 99, 235, 0.14);
+  --app-splash-b: rgba(16, 185, 129, 0.14);
+}
+.alter-wii-icon[data-app-theme='ventes'] {
+  --app-gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #F59E0B 100%);
+  --app-splash-a: rgba(124, 58, 237, 0.14);
+  --app-splash-b: rgba(245, 158, 11, 0.14);
+}
+.alter-wii-icon[data-app-theme='point-de-vente'] {
+  --app-gradient: linear-gradient(135deg, #9333EA 0%, #F59E0B 52%, #EF4444 100%);
+  --app-splash-a: rgba(147, 51, 234, 0.14);
+  --app-splash-b: rgba(245, 158, 11, 0.14);
+}
+.alter-wii-icon[data-app-theme='finance'] {
+  --app-gradient: linear-gradient(135deg, #10B981 0%, #06B6D4 52%, #3B82F6 100%);
+  --app-splash-a: rgba(16, 185, 129, 0.14);
+  --app-splash-b: rgba(59, 130, 246, 0.14);
+}
+.alter-wii-icon[data-app-theme='stock'] {
+  --app-gradient: linear-gradient(135deg, #F59E0B 0%, #EA580C 50%, #7C3AED 100%);
+  --app-splash-a: rgba(245, 158, 11, 0.14);
+  --app-splash-b: rgba(124, 58, 237, 0.14);
+}
+.alter-wii-icon[data-app-theme='achats'] {
+  --app-gradient: linear-gradient(135deg, #4F46E5 0%, #14B8A6 52%, #EC4899 100%);
+  --app-splash-a: rgba(79, 70, 229, 0.14);
+  --app-splash-b: rgba(236, 72, 153, 0.14);
+}
+.alter-wii-icon[data-app-theme='production'] {
+  --app-gradient: linear-gradient(135deg, #0D9488 0%, #3B82F6 50%, #F59E0B 100%);
+  --app-splash-a: rgba(13, 148, 136, 0.14);
+  --app-splash-b: rgba(245, 158, 11, 0.14);
+}
+.alter-wii-icon[data-app-theme='rh'] {
+  --app-gradient: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #EC4899 100%);
+  --app-splash-a: rgba(14, 165, 233, 0.14);
+  --app-splash-b: rgba(236, 72, 153, 0.14);
+}
+.alter-wii-icon[data-app-theme='marketing'] {
+  --app-gradient: linear-gradient(135deg, #EC4899 0%, #8B5CF6 50%, #06B6D4 100%);
+  --app-splash-a: rgba(236, 72, 153, 0.14);
+  --app-splash-b: rgba(6, 182, 212, 0.14);
+}
+.alter-wii-icon[data-app-theme='projets'] {
+  --app-gradient: linear-gradient(135deg, #10B981 0%, #0EA5E9 52%, #6366F1 100%);
+  --app-splash-a: rgba(16, 185, 129, 0.14);
+  --app-splash-b: rgba(99, 102, 241, 0.14);
+}
+.alter-wii-icon[data-app-theme='feuilles-de-temps'] {
+  --app-gradient: linear-gradient(135deg, #2563EB 0%, #06B6D4 50%, #F59E0B 100%);
+  --app-splash-a: rgba(37, 99, 235, 0.14);
+  --app-splash-b: rgba(245, 158, 11, 0.14);
+}
+.alter-wii-icon[data-app-theme='planification'] {
+  --app-gradient: linear-gradient(135deg, #FBBF24 0%, #10B981 50%, #6366F1 100%);
+  --app-splash-a: rgba(251, 191, 36, 0.14);
+  --app-splash-b: rgba(99, 102, 241, 0.14);
+}
+.alter-wii-icon[data-app-theme='rendez-vous'] {
+  --app-gradient: linear-gradient(135deg, #6366F1 0%, #10B981 52%, #EC4899 100%);
+  --app-splash-a: rgba(99, 102, 241, 0.14);
+  --app-splash-b: rgba(16, 185, 129, 0.14);
+}
+.alter-wii-icon[data-app-theme='documents'] {
+  --app-gradient: linear-gradient(135deg, #0EA5E9 0%, #F59E0B 52%, #EF4444 100%);
+  --app-splash-a: rgba(14, 165, 233, 0.14);
+  --app-splash-b: rgba(239, 68, 68, 0.13);
+}
+.alter-wii-icon[data-app-theme='discussion'] {
+  --app-gradient: linear-gradient(135deg, #FF6B00 0%, #EC4899 52%, #6366F1 100%);
+  --app-splash-a: rgba(255, 107, 0, 0.14);
+  --app-splash-b: rgba(99, 102, 241, 0.14);
+}

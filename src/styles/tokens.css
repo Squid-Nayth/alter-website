@@ -1,0 +1,50 @@
+/* ── Design Tokens Site Vitrine ALTER (Minimal Editorial) ── */
+:root {
+  --alter-orange: #FF6B00;
+  --alter-orange-hover: #EA580C;
+  --alter-orange-soft: rgba(255, 107, 0, 0.1);
+  --alter-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --alter-font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Light Theme — épuré & contrasté */
+  --alter-bg: #f6f7f9;
+  --alter-bg-dot: rgba(15, 23, 42, 0.085);
+  --alter-surface: #ffffff;
+  --alter-surface-subtle: #f1f3f7;
+  --alter-nav-bg: rgba(255, 255, 255, 0.88);
+  --alter-text-primary: #0d0f14;
+  --alter-text-secondary: #4a5264;
+  --alter-text-muted: #768096;
+  --alter-border: rgba(13, 15, 20, 0.09);
+  --alter-border-strong: rgba(13, 15, 20, 0.16);
+  --alter-shadow-sm: 0 2px 10px rgba(13, 15, 20, 0.04);
+  --alter-shadow-md: 0 12px 32px rgba(13, 15, 20, 0.06), 0 2px 6px rgba(13, 15, 20, 0.03);
+  --alter-shadow-lg: 0 30px 70px rgba(13, 15, 20, 0.1), 0 6px 18px rgba(13, 15, 20, 0.05);
+
+  /* Bezel tuiles Wii U (identitaire ALTER) */
+  --alter-tile-bezel-bg: linear-gradient(155deg, #ffffff 0%, #e7ebf2 50%, #cfd7e3 100%);
+  --alter-tile-bezel-border: 1px solid rgba(255, 255, 255, 0.95);
+  --alter-tile-shadow: 0 6px 14px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05), inset 0 1.5px 2px rgba(255, 255, 255, 1), inset 0 -1.5px 3px rgba(148, 163, 184, 0.35);
+  --alter-tile-shadow-hover: 0 10px 22px rgba(15, 23, 42, 0.14), inset 0 1.5px 2px rgba(255, 255, 255, 1), inset 0 -1.5px 3px rgba(148, 163, 184, 0.4);
+}
+
+html.dark {
+  --alter-bg: #090a10;
+  --alter-bg-dot: rgba(255, 255, 255, 0.09);
+  --alter-surface: #11131d;
+  --alter-surface-subtle: #171a27;
+  --alter-nav-bg: rgba(14, 16, 25, 0.88);
+  --alter-text-primary: #f6f7fb;
+  --alter-text-secondary: #b7c0d1;
+  --alter-text-muted: #788296;
+  --alter-border: rgba(255, 255, 255, 0.09);
+  --alter-border-strong: rgba(255, 255, 255, 0.18);
+  --alter-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --alter-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.42);
+  --alter-shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+
+  --alter-tile-bezel-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(180, 194, 214, 0.14) 48%, rgba(51, 65, 85, 0.5) 100%);
+  --alter-tile-bezel-border: 1px solid rgba(255, 255, 255, 0.22);
+  --alter-tile-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), inset 0 1px 1.5px rgba(255, 255, 255, 0.32), inset 0 -1.5px 3px rgba(0, 0, 0, 0.5);
+  --alter-tile-shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.55), inset 0 1px 1.5px rgba(255, 255, 255, 0.45), inset 0 -1.5px 3px rgba(0, 0, 0, 0.45);
+}

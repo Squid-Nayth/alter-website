@@ -1,0 +1,190 @@
+/* ── Système de Motion ALTER (60fps GPU) ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stageRise {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(6deg) translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideTabContent {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes clickRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes alter-orb-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes alter-orb-talk {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.03); }
+}
+
+@keyframes typingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes alterOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes alterCounterOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Révélation au scroll */
+.alter-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.alter-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.alter-hero-stagger-1 {
+  animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.alter-hero-stagger-2 {
+  animation: heroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.alter-hero-stagger-3 {
+  animation: heroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.alter-hero-stagger-4 {
+  animation: heroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.alter-hero-stage-anim {
+  animation: stageRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* ── Liquid Glass : reflets, bord lumineux et balayage ── */
+@keyframes glassBorderShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glassSweep {
+  0%, 55% {
+    transform: translateX(-140%) rotate(16deg);
+    opacity: 0;
+  }
+  62% { opacity: 0.75; }
+  85%, 100% {
+    transform: translateX(320%) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes iconBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes spotlightPulse {
+  0%, 100% { opacity: 0.85; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.045); }
+}
+
+/* Carte de statistiques hero : respiration des tuiles colorées */
+.alter-grid-4 .alter-wii-icon[data-variant='solid'] {
+  animation: iconBob 4.6s ease-in-out infinite;
+}
+.alter-grid-4 > div:nth-child(1) .alter-wii-icon[data-variant='solid'] {
+  animation-delay: 0s;
+}
+.alter-grid-4 > div:nth-child(2) .alter-wii-icon[data-variant='solid'] {
+  animation-delay: 0.35s;
+}
+.alter-grid-4 > div:nth-child(3) .alter-wii-icon[data-variant='solid'] {
+  animation-delay: 0.7s;
+}
+.alter-grid-4 > div:nth-child(4) .alter-wii-icon[data-variant='solid'] {
+  animation-delay: 1.05s;
+}
+
+.alter-hero-spotlight {
+  animation: spotlightPulse 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass::before,
+  .liquid-glass::after,
+  .alter-grid-4 .alter-wii-icon[data-variant='solid'],
+  .alter-hero-spotlight {
+    animation: none !important;
+  }
+}
